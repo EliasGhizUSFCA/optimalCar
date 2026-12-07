@@ -66,7 +66,7 @@ python -m optimalcar solve
 Use a specific day or seed, and also try the trained neural driver:
 
 ```bash
-python -m optimalcar solve --date 2026-12-07 --policy models/driver.npz --out out
+python -m optimalcar solve --date 2026-12-07 --policy models/driver.npz --out out   # ~1.5 min
 ```
 
 Train the neural driver again:
@@ -95,11 +95,20 @@ quality.
 | road centre line, default driving style | 23.03 s |
 | CEM from A\* | 21.22 s |
 | CEM from wide A\* | 19.92 s |
-| **CEM from road (best)** | **19.48 s** |
+| CEM from road | 19.48 s |
+| **neural driver, fine-tuned with ES (best)** | **18.79 s** |
 
-On this map the A\* shortcut across grass and sand looks shorter but is
-slower once acceleration and cornering count. The best line stays on the road
-and cuts the inside of each hairpin.
+![fastest run on 2026-12-07](docs/2026-12-07.png)
+
+The training maps did not include this one. The A\* shortcut across sand looks
+shorter but is slower once acceleration and cornering count. The CEM line
+stays on the road and cuts the inside of each hairpin. The neural driver
+finds a better compromise: it jumps across the grass over the first hairpin
+and takes the rest on the road.
+
+The shipped `models/driver.npz` was trained in about 8 minutes. The cloned
+network averaged 30.3 s over its 12 training maps, and ES brought that to
+15.9 s, faster than the 17.5 s of the expert it imitated.
 
 ## Tests
 
